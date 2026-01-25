@@ -45,6 +45,7 @@
       }
 
       h1,
+      h2,
       html {
         font-family: sans-serif;
         font-weight: 300
@@ -189,6 +190,7 @@
         height: 2rem;
         line-height: 2rem;
         z-index: 2;
+        margin-bottom: 0.3em;
       }
 
       section>section>h1 {
@@ -196,6 +198,10 @@
         position: sticky;
         top: 2em;
         z-index: 1
+      }
+
+      section>h2 {
+        margin-bottom: 0.3em;
       }
 
       ol {
@@ -315,10 +321,10 @@
             <span class="ja">研究費獲得状況</span>
           </h1>
           <section>
-            <h1>
+            <h2>
               <span class="en">As Principal Investigator</span>
               <span class="ja">研究代表者</span>
-            </h1>
+            </h2>
             <ul>
             {% for grant in data['research grants'] %}
             {% if grant['principal investigator'] == '谷口 雄太' %}
@@ -332,10 +338,10 @@
             </ul>
           </section>
           <section>
-            <h1>
+            <h2>
               <span class="en">As Co-Investigator</span>
               <span class="ja">研究分担者</span>
-            </h1>
+            </h2>
             <ul>
             {% for grant in data['research grants'] %}
             {% if grant['principal investigator'] != '谷口 雄太' %}
