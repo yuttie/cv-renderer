@@ -434,8 +434,12 @@
             <ol style="counter-reset:my-ol-counter {{ data['refereed journal articles']|length + 1 }}">
             {% for p in data['refereed journal articles'] %}
               <li>
-                {% if p['doi'] %}
-                <a href="https://doi.org/{{ p['doi'] }}"><span class="title">{{ p['title'] }}</span></a>
+                {% if p['url'] %}
+                <span class="title"><a href="{{ p['url'] }}">{{ p['title'] }}</a></span>{% if p['pdf_url'] %} <a href="{{ p['pdf_url'] }}">[PDF]</a>{% endif %}
+                {% elif p['doi'] %}
+                <span class="title"><a href="https://doi.org/{{ p['doi'] }}">{{ p['title'] }}</a></span>{% if p['pdf_url'] %} <a href="{{ p['pdf_url'] }}">[PDF]</a>{% endif %}
+                {% elif p['pdf_url'] %}
+                <span class="title"><a href="{{ p['pdf_url'] }}">{{ p['title'] }} [PDF]</a></span>
                 {% else %}
                 <span class="title">{{ p['title'] }}</span>
                 {% endif %}
@@ -462,12 +466,11 @@
             {% for p in data['refereed conference papers'] %}
               <li>
                 {% if p['url'] %}
-                <span class="title"><a href="{{ p['url'] }}">{{ p['title'] }}</a></span>
+                <span class="title"><a href="{{ p['url'] }}">{{ p['title'] }}</a></span>{% if p['pdf_url'] %} <a href="{{ p['pdf_url'] }}">[PDF]</a>{% endif %}
+                {% elif p['pdf_url'] %}
+                <span class="title"><a href="{{ p['pdf_url'] }}">{{ p['title'] }} [PDF]</a></span>
                 {% else %}
                 <span class="title">{{ p['title'] }}</span>
-                {% endif %}
-                {% if p['pdf_url'] %}
-                <a href="{{ p['pdf_url'] }}">[pdf]</a>
                 {% endif %}
                 <br>
                 {{ ', '.join(p['authors']) }}
