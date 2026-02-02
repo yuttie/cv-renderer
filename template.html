@@ -476,11 +476,11 @@
                 {{ ', '.join(p['authors']) }}
                 <br>
                 {% if p['proceedings']['name'] %}
-                In {{ p['proceedings']['name'] }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }} {{ p['conference']['year'] }}){% endif %},
+                In {{ p['proceedings']['name'] }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %},
                 {% elif p['workshop'] %}
-                In Proceedings of {{ p['workshop']['name']|regex_sub('^The', 'the') }}{% if p['workshop']['abbrev'] %} ({{ p['workshop']['abbrev'] }} {{ p['workshop']['year'] }}){% endif %} ({{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }} {{ p['conference']['year'] }}){% endif %}),
+                In Proceedings of {{ p['workshop']['name']|regex_sub('^The', 'the') }}{% if p['workshop']['abbrev'] %} ({{ p['workshop']['abbrev'] }}){% endif %} ({{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %}),
                 {% else %}
-                In Proceedings of {{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }} {{ p['conference']['year'] }}){% endif %},
+                In Proceedings of {{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %},
                 {% endif %}
                 {% if p['pages'] %}
                 pp.{{ '{}&ndash;{}'.format(*p['pages']) }},
