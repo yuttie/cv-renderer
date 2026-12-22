@@ -164,7 +164,8 @@
         border-bottom: 1px solid #000
       }
 
-      .email .at:before {
+      /* Fallback for when the script at the end of the body does not run */
+      .email .at:empty:before {
         content: '@';
       }
 
@@ -590,6 +591,14 @@
         </section>
       </div>
     </section>
+
+    <script>
+      // Insert "@" here rather than in the HTML, so that the address can be
+      // copied as it is while address harvesters do not find it in the source.
+      for (const at of document.querySelectorAll('.email .at')) {
+        at.textContent = '@';
+      }
+    </script>
   </body>
 
 </html>
