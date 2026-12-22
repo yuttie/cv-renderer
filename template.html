@@ -1,3 +1,18 @@
+{#- Values in cv.yaml may be either plain or { ja: ..., en: ... }. -#}
+{%- macro localized(value) -%}
+{%- if value is mapping -%}
+<span class="en">{{ value['en'] }}</span><span class="ja">{{ value['ja'] }}</span>
+{%- else -%}
+{{ value }}
+{%- endif -%}
+{%- endmacro -%}
+{%- macro localized_authors(authors) -%}
+{%- if authors is mapping -%}
+<span class="en">{{ ', '.join(authors['en']) }}</span><span class="ja">{{ ', '.join(authors['ja']) }}</span>
+{%- else -%}
+{{ ', '.join(authors) }}
+{%- endif -%}
+{%- endmacro -%}
 <!DOCTYPE html>
 <html>
 
@@ -290,7 +305,7 @@
                   </div>
                   <div style="margin-bottom: 0.2em">
                     <span class="en">{{ data['basic']['affiliation_sub_en'] }}</span>
-                    <span class="ja">{{ data['basic']['affiliation_sub_ja'] }}</span>
+                    <span class="ja">{{ data['basic']['affiliation_sub_ja'] or '' }}</span>
                   </div>
                   <div style="margin-bottom: 0.2em">
                     <span class="en">{{ data['basic']['title_en'] }}</span>
@@ -482,10 +497,8 @@
                 {% else %}
                 In Proceedings of {{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %},
                 {% endif %}
-                {% if p['pages'] %}
-                pp.{{ '{}&ndash;{}'.format(*p['pages']) }},
-                {% elif p['page'] %}
-                p.{{ p['page'] }},
+                {% if p['proceedings']['pages'] %}
+                pp.{{ '{}&ndash;{}'.format(*p['proceedings']['pages']) }},
                 {% endif %}
                 {{ p['proceedings']['year']}}.
             {% endfor %}
@@ -525,11 +538,11 @@
             <ol style="counter-reset:my-ol-counter {{ data['domestic presentations']|length + 1 }}">
             {% for p in data['domestic presentations'] %}
               <li>
-                <span class="title">{{ p['title'] }}</span>
+                <span class="title">{{ localized(p['title']) }}</span>
                 <br>
-                {{ ', '.join(p['authors']) }}
+                {{ localized_authors(p['authors']) }}
                 <br>
-                {{ p['conference'] }}, {{ p['year'] }}.
+                {{ localized(p['conference']['name']) }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %}, {{ p['conference']['year'] }}.
             {% endfor %}
             </ol>
           </section>
