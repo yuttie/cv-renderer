@@ -482,10 +482,8 @@
                 {% else %}
                 In Proceedings of {{ p['conference']['name']|regex_sub('^The', 'the') }}{% if p['conference']['abbrev'] %} ({{ p['conference']['abbrev'] }}){% endif %},
                 {% endif %}
-                {% if p['pages'] %}
-                pp.{{ '{}&ndash;{}'.format(*p['pages']) }},
-                {% elif p['page'] %}
-                p.{{ p['page'] }},
+                {% if p['proceedings']['pages'] %}
+                pp.{{ '{}&ndash;{}'.format(*p['proceedings']['pages']) }},
                 {% endif %}
                 {{ p['proceedings']['year']}}.
             {% endfor %}
