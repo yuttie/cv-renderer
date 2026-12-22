@@ -467,6 +467,9 @@
                 {% if p['issue'] %}
                 No.{{ p['issue'] }},
                 {% endif %}
+                {% if p['article number'] %}
+                Article {{ p['article number'] }},
+                {% endif %}
                 {% if p['pages'] %}
                 pp.{{ '{}&ndash;{}'.format(*p['pages']) }},
                 {% elif p['page'] %}
